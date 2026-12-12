@@ -1,0 +1,259 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>лапаДом — Найди своего питомца</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#FAFAFA] text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass shadow-sm border-b border-gray-100/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-2.5 rounded-2xl shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-paw text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold text-gray-900 tracking-tight">лапа<span class="text-orange-500">Дом</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-gray-600">
+                    <a href="#" class="hover:text-orange-500 transition-colors">Главная</a>
+                    <a href="#catalog" class="hover:text-orange-500 transition-colors">Питомцы</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">О нас</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">Помощь</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <button class="hidden sm:flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-full font-bold hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl">
+                        <i class="fas fa-phone text-sm"></i> +7 (999) 123-45-67
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-50 px-4 py-4 flex-col gap-3 shadow-lg absolute w-full left-0">
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Главная</a>
+            <a href="#catalog" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Питомцы</a>
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">О нас</a>
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Помощь</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-20 -left-20 w-96 h-96 bg-orange-200/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+            <div class="absolute top-20 -right-20 w-96 h-96 bg-amber-200/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-20 left-1/3 w-96 h-96 bg-teal-100/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-600 font-bold text-sm mb-6">
+                <i class="fas fa-heart mr-1"></i> Дарите любовь, находите друзей
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
+                Найди своего <br class="hidden md:block"> <span class="gradient-text">лучшего друга</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto font-medium">
+                Добро пожаловать в «лапаДом» — место, где пушистые чудеса находят любящих хозяев. Выберите своего идеального питомца прямо сейчас!
+            </p>
+            
+            <a href="#catalog" class="inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-8 py-4 rounded-full font-extrabold text-lg shadow-xl shadow-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/40 hover:-translate-y-1 transition-all duration-300">
+                Начать поиск <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 scroll-mt-20">
+        <div class="flex flex-col lg:flex-row gap-10">
+            
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-72 flex-shrink-0">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 sticky top-28">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-extrabold text-gray-900 flex items-center gap-2">
+                            <i class="fas fa-sliders-h text-orange-500"></i> Фильтры
+                        </h3>
+                        <button id="resetBtn" class="text-sm font-bold text-gray-400 hover:text-orange-500 transition-colors">Сбросить</button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Type Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Кто вам нужен?</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="all" id="typeAll" class="sr-only peer" checked>
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300">Все</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="dog" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300"><i class="fas fa-dog mr-1"></i> Собаки</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="cat" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300"><i class="fas fa-cat mr-1"></i> Кошки</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Gender Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Пол</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="all" id="genderAll" class="sr-only peer" checked>
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300">Любой</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="male" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300"><i class="fas fa-mars mr-1"></i> Мальчик</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="female" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300"><i class="fas fa-venus mr-1"></i> Девочка</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Breed Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Порода</h4>
+                            <div class="relative">
+                                <select id="breedFilter" class="w-full appearance-none bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 focus:bg-white transition-all cursor-pointer shadow-inner">
+                                    <option value="all">Все породы</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-500">
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Pets Grid -->
+            <main class="flex-1 min-w-0">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900">Наши питомцы</h2>
+                        <p class="text-gray-500 font-medium mt-1">Найдено: <span id="petCount" class="text-orange-500 font-bold">0</span> питомцев</p>
+                    </div>
+                </div>
+
+                <div id="petsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Cards injected via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
+                    <div class="bg-gray-50 p-6 rounded-full mb-4">
+                        <i class="fas fa-paw text-5xl text-gray-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ничего не найдено</h3>
+                    <p class="text-gray-500">Попробуйте изменить параметры фильтрации.</p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-teal-500"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-2 rounded-xl">
+                            <i class="fas fa-paw text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold tracking-tight">лапа<span class="text-orange-500">Дом</span></span>
+                    </a>
+                    <p class="text-gray-400 font-medium max-w-md leading-relaxed">
+                        Мы помогаем найти любящий дом для каждого питомца и дарим радость общения бездомным animal. Присоединяйтесь к нашему сообществу!
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Контакты</h4>
+                    <ul class="space-y-4 text-gray-400 font-medium">
+                        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-orange-500"></i> Москва, ул. Пушистая, 12</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone text-orange-500"></i> +7 (999) 123-45-67</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-orange-500"></i> hello@lapadom.ru</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Соцсети</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm font-medium">
+                <p>&copy; 2023 лапаДом. Все права защищены.</p>
+                <p>Сделано с <i class="fas fa-heart text-red-500 mx-1"></i> для питомцев</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pet Details Modal -->
+    <div id="petModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6">
+        <div id="modalOverlay" class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity opacity-0"></div>
+        <div id="modalContent" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col md:flex-row max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button id="closeModal" class="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition-all hover:rotate-90">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="md:w-1/2 h-64 md:h-auto flex-shrink-0 bg-gray-100">
+                <img id="modalImg" src="" alt="Pet" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8 md:p-12 md:w-1/2 flex flex-col justify-center">
+                <span id="modalBadge" class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full mb-4 self-start"></span>
+                <h2 id="modalName" class="text-4xl font-extrabold text-gray-900 mb-2"></h2>
+                <p id="modalBreed" class="text-orange-500 font-bold text-lg mb-6"></p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-gray-50 p-3 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-venus-mars text-gray-400 mb-1"></i>
+                        <span id="modalGender" class="text-sm font-bold text-gray-700"></span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-birthday-cake text-gray-400 mb-1"></i>
+                        <span id="modalAge" class="text-sm font-bold text-gray-700"></span>
+                    </div>
+                </div>
+                
+                <p class="text-gray-500 text-sm leading-relaxed mb-8 font-medium">
+                    Этот очаровательный питомец ищет любящий дом. Он очень дружелюбный, игривый и ждет встречи с вами. Свяжитесь с нами, чтобы узнать больше или забрать его к себе прямо сегодня!
+                </p>
+                
+                <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase mb-1">Стоимость</p>
+                        <p id="modalPrice" class="text-2xl font-extrabold text-gray-900"></p>
+                    </div>
+                    <button class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all">
+                        Забрать домой
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
